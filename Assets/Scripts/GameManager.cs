@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] int startLives = 3;
     [SerializeField] ScoreUI scoreUI;
+    [SerializeField] SoundEffects soundEffects;
 
     int score;
     int lives;
@@ -61,6 +62,7 @@ public class GameManager : MonoBehaviour
         {
             isGameOver = true;
             scoreUI.ShowGameOver(score);
+            soundEffects.PlayGameOver();
         }
     }
 }
