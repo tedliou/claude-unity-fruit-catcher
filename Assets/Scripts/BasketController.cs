@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class BasketController : MonoBehaviour
 {
     [SerializeField] float speed = 10f;
+    [SerializeField] GameManager gameManager;
 
     Camera mainCamera;
     float halfWidth;
@@ -50,12 +51,12 @@ public class BasketController : MonoBehaviour
     {
         if (other.CompareTag("Fruit"))
         {
-            Debug.Log("Caught " + other.name);
+            gameManager.AddScore(other.GetComponent<FallingItem>().Points);
             Destroy(other.gameObject);
         }
         else if (other.CompareTag("Bomb"))
         {
-            Debug.Log("Caught a bomb: " + other.name);
+            gameManager.LoseLife();
             Destroy(other.gameObject);
         }
     }
