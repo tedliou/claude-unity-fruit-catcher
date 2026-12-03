@@ -3,7 +3,7 @@
 用 Unity 7（7000.0.0a23）與 Universal 3D 範本，請 Claude Code 一步一步做出「接水果」小遊戲的教學範例。每個步驟是一個 git tag，可以切到任何一步看當時的專案。
 
 ```
-stage-0（範本）→ stage-1-basket → stage-2-fruit → stage-3-catch → stage-4-score
+stage-0（範本）→ stage-1-basket → stage-2-fruit → stage-3-catch → stage-4-score → stage-5-polish
 ```
 
 ## 怎麼開
@@ -136,3 +136,56 @@ Unity 7 的 TextMeshPro 已經包在 `com.unity.ugui` 套件裡，預設字型 `
 - 選 GameManager，Inspector 有 Start Lives 與 Score UI 欄位；選 Canvas，Score UI 的三個欄位都有接上。
 - 選 Apple Prefab，Falling Item 的 Points 是 10；Banana 是 15。
 - 按 Play，左上角是 `Score`，右上角是 `Lives`。漏接水果或接到炸彈各扣 1 條命，3 條命用完出現 `GAME OVER`，按 R 重新開始。
+
+## stage-5-polish：燈光、後製、粒子與音效
+
+tag：`stage-5-polish`
+
+這一步分四次下提示，每次做完都進 Play Mode 確認 Console 沒有紅字。
+
+提示原文（燈光與霧）：
+
+> 請把 Directional Light 改成暖色並開啟柔和陰影，讓掉落的水果在地上有影子。再加一盞較弱的冷色補光，並開啟淡淡的霧，讓遠處的背景有遠近感。調整完截一張 Game 視窗的圖給我看。
+
+提示原文（後製）：
+
+> 請在 Global Volume 加上 Bloom、Tonemapping、Color Adjustments 和 Vignette，讓畫面顏色鮮豔一點，太陽和閃光有光暈。數值先用保守的設定，截圖給我看後再調整。
+
+提示原文（粒子）：
+
+> 請做一個果汁噴濺的粒子效果存成 Prefab，接到水果時在籃子的位置播放一次，顏色跟水果的顏色相同。接到炸彈時改播放火花和煙的粒子，並讓鏡頭輕微震動。
+
+提示原文（音效）：
+
+> 請幫接水果加上音效：接到水果、接到炸彈、Game Over 各一種。音效檔放在 Assets/Audio，用 Audio Source 播放，音量要能在 Inspector 調整。
+
+新增或修改的檔案：
+
+| 檔案 | 內容 |
+|---|---|
+| `Assets/Scenes/FruitCatcher.unity` | Directional Light 改暖色；新增 Fill Light（冷色補光）與 SoundEffects；開啟霧；Global Volume 改用新的 Volume Profile；Main Camera 加 CameraShake；Basket 與 GameManager 接上特效與音效的參照 |
+| `Assets/Settings/FruitCatcherVolumeProfile.asset` | 由範本的 `SampleSceneProfile` 複製，加上 Color Adjustments，調整 Bloom 與 Vignette |
+| `Assets/Prefabs/JuiceSplash.prefab` | 果汁噴濺的 Particle System，顏色在播放時設成水果的顏色 |
+| `Assets/Prefabs/BombBlast.prefab` | 煙（根物件）加火花（子物件 Sparks）兩個 Particle System |
+| `Assets/Scripts/CameraShake.cs` | 掛在 Main Camera，呼叫 `Shake` 讓鏡頭短暫晃動 |
+| `Assets/Scripts/SoundEffects.cs` | 用同一個 Audio Source 播放三種音效，各有音量欄位 |
+| `Assets/Scripts/BasketController.cs` | 接到水果播果汁與音效，接到炸彈播爆炸、震動鏡頭與音效 |
+| `Assets/Scripts/GameManager.cs` | Game Over 時播放音效 |
+| `Assets/Audio/Catch.wav`、`Bomb.wav`、`GameOver.wav` | 三個音效檔 |
+| `CLAUDE.md` | 資料夾表加上 `Assets/Audio` |
+
+範本原本的 `SampleSceneProfile.asset` 沒有改動。CLAUDE.md 規定 `Assets/Settings` 照原樣保留，所以複製一份 `FruitCatcherVolumeProfile.asset` 再修改，讓 Global Volume 改用它。範本的 Directional Light 本來就開著柔和陰影（Soft Shadows），水果也本來就有影子，這一步只改了顏色與強度。
+
+粒子用 URP 套件內建的 `ParticlesUnlit` 材質，所以沒有新增 .mat 檔。兩個粒子 Prefab 播完會自己刪除（Stop Action 設為 Destroy），不會在 Hierarchy 裡累積。
+
+三個音效檔是用程式合成的 16 位元單聲道 44.1 kHz WAV：接到水果是兩個上升的短音，炸彈是低頻的「咚」加上雜訊，Game Over 是三個下降的音。沒有使用任何外部素材，授權跟這個專案一樣是 MIT。
+
+在編輯器確認：
+
+- Hierarchy：根層 Directional Light 後面多了 Fill Light，GameManager 後面多了 SoundEffects。
+- 選 Directional Light，Light 的顏色是淡橘色，Shadow Type 是 Soft Shadows。
+- 選單 Window > Rendering > Lighting，Environment 分頁的 Fog 有勾選。
+- 選 Global Volume，Profile 是 FruitCatcherVolumeProfile，裡面有 Tonemapping、Bloom、Vignette、Color Adjustments。
+- Project 視窗：`Assets/Prefabs` 多了 JuiceSplash 與 BombBlast，`Assets/Audio` 有三個 .wav。
+- 選 SoundEffects，Audio Source 的 Volume 與 Sound Effects 的三個音量欄位都可以調。
+- 按 Play：接到水果時籃子上方噴出同色的果汁並有音效；接到炸彈時出現火花和煙、鏡頭晃一下；Game Over 時播放下降的音效。

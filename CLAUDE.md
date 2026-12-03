@@ -16,6 +16,7 @@ Unity 7（7000.0.0a23）、Universal 3D 範本的接水果教學範例。
 | `Assets/Scripts` | 所有 C# 腳本，不分子資料夾 |
 | `Assets/Prefabs` | Prefab |
 | `Assets/Materials` | 材質 |
+| `Assets/Audio` | 音效檔（.wav） |
 | `Assets/Settings` | 範本自帶的設定，照原樣保留 |
 
 ## 命名
