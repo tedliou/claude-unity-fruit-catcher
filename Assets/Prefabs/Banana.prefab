@@ -155,4 +155,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa5a5113e2f192447b80d864c0cb4346, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingItem
+  points: 15
   fallLimit: -3

@@ -103,3 +103,36 @@ tag：`stage-3-catch`
 - 選 Basket，Inspector 的 Box Collider 勾著 Is Trigger，下面多了 Rigidbody，Is Kinematic 勾起。
 - 選 Apple Prefab，Inspector 上方 Tag 是 Fruit。
 - 按 Play 接水果，Console 出現 `Caught Apple(Clone)` 之類的訊息。
+
+## stage-4-score：分數、生命與重新開始
+
+tag：`stage-4-score`
+
+提示原文：
+
+> 最後把它變成完整的遊戲。請做一個 GameManager 管分數和生命：接到蘋果加 10 分、香蕉加 15 分，一開始有 3 條命，漏接水果或接到炸彈都扣 1 條，命用完就顯示 Game Over，按 R 用 SceneManager.LoadScene 重新開始。分數和生命不要用 static 存。
+>
+> 畫面上的文字用選單「GameObject > UI (Canvas) > Text - TextMeshPro」建立，再寫一支 ScoreUI 顯示分數、生命和 Game Over，遊戲裡的文字用英文。另外每過 15 秒讓水果掉得更頻繁一點，Game Over 之後就不要再生成。
+
+新增或修改的檔案：
+
+| 檔案 | 內容 |
+|---|---|
+| `Assets/Scripts/GameManager.cs` | 分數、生命、Game Over，Game Over 後按 R 重新載入場景 |
+| `Assets/Scripts/ScoreUI.cs` | 把分數、生命與 Game Over 文字寫到三個 TextMeshPro 物件 |
+| `Assets/Scripts/BasketController.cs` | 接到水果加分、接到炸彈扣命，改成呼叫 GameManager |
+| `Assets/Scripts/FallingItem.cs` | 加上 Points 欄位；水果掉到地板以下算漏接 |
+| `Assets/Scripts/FruitSpawner.cs` | 每 15 秒把間隔乘上 0.8（最短 0.4 秒），Game Over 後停止生成 |
+| `Assets/Prefabs/Apple.prefab`、`Banana.prefab`、`Bomb.prefab` | Points 設為 10、15、0 |
+| `Assets/Scenes/FruitCatcher.unity` | 新增 UI（Canvas、EventSystem）與 GameManager，接上各欄位的參照 |
+
+分數和生命放在 GameManager 的一般欄位，不用 static，所以 `SceneManager.LoadScene` 重新載入場景時會一起歸零。生成出來的水果不在場景裡，沒辦法在 Inspector 拖參照，所以由 FruitSpawner 在生成時呼叫 `FallingItem.Setup` 把 GameManager 交給它。
+
+Unity 7 的 TextMeshPro 已經包在 `com.unity.ugui` 套件裡，預設字型 `DefaultFont` 與 TMP Settings 都在套件內。第一次建立 TextMeshPro 文字時不會跳出「TMP Importer」視窗，`Assets` 底下也不會多出 `TextMesh Pro` 資料夾。
+
+在編輯器確認：
+
+- Hierarchy：根層多了 UI（Canvas、EventSystem）與 GameManager。Canvas 底下有 ScoreText、LivesText、GameOverText，GameOverText 預設是關閉的。
+- 選 GameManager，Inspector 有 Start Lives 與 Score UI 欄位；選 Canvas，Score UI 的三個欄位都有接上。
+- 選 Apple Prefab，Falling Item 的 Points 是 10；Banana 是 15。
+- 按 Play，左上角是 `Score`，右上角是 `Lives`。漏接水果或接到炸彈各扣 1 條命，3 條命用完出現 `GAME OVER`，按 R 重新開始。
