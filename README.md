@@ -75,3 +75,31 @@ tag：`stage-2-fruit`
 - 選 Apple Prefab，Inspector 有 Sphere Collider 與 Rigidbody。
 - 選 FruitSpawner，Inspector 有 Prefabs 清單、Spawn Interval、Spawn Height、Spawn Range X。
 - 按 Play，水果和炸彈會一個個掉下來，掉出畫面後從 Hierarchy 消失。
+
+## stage-3-catch：用籃子接住
+
+tag：`stage-3-catch`
+
+提示原文：
+
+> 現在要讓籃子可以接東西。請把籃子的 Box Collider 改成 Is Trigger，再加一個 Is Kinematic 的 Rigidbody，用 OnTriggerEnter 判斷有沒有接到。
+>
+> 蘋果和香蕉的 Tag 設成 Fruit，炸彈設成 Bomb。接到的東西要消失，先用 Debug.Log 在 Console 印出接到了什麼就好，分數之後再做。
+
+新增或修改的檔案：
+
+| 檔案 | 內容 |
+|---|---|
+| `Assets/Scripts/BasketController.cs` | 加上 `OnTriggerEnter`，依 Tag 印出 log 並刪除接到的物件 |
+| `Assets/Prefabs/Apple.prefab`、`Banana.prefab` | Tag 設為 Fruit |
+| `Assets/Prefabs/Bomb.prefab` | Tag 設為 Bomb |
+| `Assets/Scenes/FruitCatcher.unity` | Basket 的 Box Collider 勾 Is Trigger，加 Rigidbody（Is Kinematic） |
+| `ProjectSettings/TagManager.asset` | 新增 Fruit、Bomb 兩個 Tag |
+
+為什麼籃子要加 Rigidbody：兩個 Collider 之間要觸發 `OnTriggerEnter`，至少一方要有 Rigidbody。水果本身有 Rigidbody，所以這裡其實不加也會觸發；加上 Is Kinematic 的 Rigidbody 是讓移動中的 Trigger 由物理系統正確追蹤，而且不會被重力拉下去。
+
+在編輯器確認：
+
+- 選 Basket，Inspector 的 Box Collider 勾著 Is Trigger，下面多了 Rigidbody，Is Kinematic 勾起。
+- 選 Apple Prefab，Inspector 上方 Tag 是 Fruit。
+- 按 Play 接水果，Console 出現 `Caught Apple(Clone)` 之類的訊息。
