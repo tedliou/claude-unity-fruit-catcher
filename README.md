@@ -46,3 +46,32 @@ tag：`stage-1-basket`
 - Hierarchy：Main Camera、Directional Light、Global Volume、Environment（Ground、Background、TreeLeft、TreeRight）、Gameplay（Basket）。
 - 選 Basket，Inspector 裡 Basket Controller 有 Speed 欄位。
 - 按 Play，方向鍵或 A／D 移動籃子，籃子停在畫面左右邊緣。
+
+## stage-2-fruit：會掉下來的水果與炸彈
+
+tag：`stage-2-fruit`
+
+提示原文：
+
+> 接下來讓東西從天上掉下來。請做蘋果、香蕉、炸彈三個 Prefab，用基本形狀加材質就好，蘋果紅色、香蕉黃色、炸彈黑色，都要有 Rigidbody 讓它受重力掉落，也要有 Collider。
+>
+> 再做一個 FruitSpawner 放在 Gameplay 底下，每隔一段時間在畫面上方隨機的 X 位置生成其中一個，間隔時間要能在 Inspector 調。東西掉到地板以下就刪掉，不要一直累積。
+
+新增或修改的檔案：
+
+| 檔案 | 內容 |
+|---|---|
+| `Assets/Scripts/FallingItem.cs` | 掛在每個掉落物上，掉到地板以下就刪除自己 |
+| `Assets/Scripts/FruitSpawner.cs` | 依間隔時間在隨機 X 生成 Prefab |
+| `Assets/Prefabs/Apple.prefab`、`Banana.prefab`、`Bomb.prefab` | 基本形狀、材質、Rigidbody、Collider、FallingItem |
+| `Assets/Materials/Apple.mat`、`Banana.mat`、`Bomb.mat` | 與 Prefab 同名的材質 |
+| `Assets/Scenes/FruitCatcher.unity` | Gameplay 底下新增 FruitSpawner |
+
+地板（Ground）沒有 Collider，所以東西會穿過地板往下掉，低於 Fall Limit 就被刪除。這一步的籃子還是實心的 Box Collider，掉到籃子上的東西會停在上面，stage-3 把它改成 Trigger 後才會「接住」。
+
+在編輯器確認：
+
+- Project 視窗：`Assets/Prefabs` 有三個 Prefab，`Assets/Materials` 有六個材質。
+- 選 Apple Prefab，Inspector 有 Sphere Collider 與 Rigidbody。
+- 選 FruitSpawner，Inspector 有 Prefabs 清單、Spawn Interval、Spawn Height、Spawn Range X。
+- 按 Play，水果和炸彈會一個個掉下來，掉出畫面後從 Hierarchy 消失。
