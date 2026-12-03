@@ -189,3 +189,11 @@ tag：`stage-5-polish`
 - Project 視窗：`Assets/Prefabs` 多了 JuiceSplash 與 BombBlast，`Assets/Audio` 有三個 .wav。
 - 選 SoundEffects，Audio Source 的 Volume 與 Sound Effects 的三個音量欄位都可以調。
 - 按 Play：接到水果時籃子上方噴出同色的果汁並有音效；接到炸彈時出現火花和煙、鏡頭晃一下；Game Over 時播放下降的音效。
+
+提示可以怎麼改：照原文做時，下面幾處需要 Claude 自己判斷，或要多補一句才不會誤會。
+
+- 燈光與霧：範本的 Directional Light 本來就開著柔和陰影，「並開啟柔和陰影」改成「確認柔和陰影有開」比較準確。
+- 後製：場景的背景是一面平板，看不到太陽，可以拿掉「太陽和」，或改成「亮的地方有一點光暈」。「截圖給我看後再調整」會讓 Claude 停下來等你回覆，想一次做完就說明先用保守值往下做。
+- 後製：Global Volume 的 Profile 放在 `Assets/Settings`，和 CLAUDE.md 的「照原樣保留」衝突。這次是複製一份再改；也可以在 CLAUDE.md 寫明 Volume Profile 要複製後再改。
+- 粒子：原文只要求果汁存成 Prefab，可以補一句「火花和煙也存成 Prefab，放在 Assets/Prefabs」。
+- 音效：原文沒說音效從哪裡來，可以補一句「音效檔用程式合成 .wav，不要下載外部素材」，避免用到授權不明的素材。「音量要能在 Inspector 調整」沒說是整體還是各自調，這次兩種都做了。
