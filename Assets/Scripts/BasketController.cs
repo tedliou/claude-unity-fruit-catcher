@@ -44,4 +44,19 @@ public class BasketController : MonoBehaviour
 
         transform.position = position;
     }
+
+    // 籃子的 Box Collider 是 Trigger，東西碰到時會呼叫這裡。
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Fruit"))
+        {
+            Debug.Log("Caught " + other.name);
+            Destroy(other.gameObject);
+        }
+        else if (other.CompareTag("Bomb"))
+        {
+            Debug.Log("Caught a bomb: " + other.name);
+            Destroy(other.gameObject);
+        }
+    }
 }
