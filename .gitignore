@@ -1,0 +1,45 @@
+# Unity 產生的資料夾
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Unity 7 的 .NET SDK 腳本專案：開專案時自動重新產生
+*.gen.csproj
+*.gen.csproj.meta
+*.gen.props
+*.gen.props.meta
+*.slnx
+global.json
+NuGet.config
+Main.EntryPoint.csproj
+/.vscode/
+
+# IDE 與作業系統
+.vs/
+.idea/
+*.csproj.user
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.DS_Store
+Thumbs.db
+
+# 建置產物
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
